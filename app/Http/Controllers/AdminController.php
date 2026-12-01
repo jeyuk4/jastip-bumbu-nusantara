@@ -38,10 +38,23 @@ class AdminController extends Controller
      $request->validate([
          'nama_bumbu' => 'required|string|max:255',
          'harga' => 'required|integer|min:0',
-         'berat_gram' => 'required|integer|min:1'
+         'berat_gram' => 'required|integer|min:1',
+         'image'  => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048', // Maksimal ukuran 2MB
      ]);
 
-     Product::create($request->all());
+    $imagePath = null;
+// Jika admin mengunggah file gambar
+if ($request->hasFile('image')) {
+    $imagePath = $request->file('image')->store('products', 'public');
+}
+
+// Simpan dengan mencocokkan nama kolom database kamu yang sebenarnya
+Product::create([
+    'nama_bumbu' => $request->nama_bumbu,
+    'harga'      => $request->harga,
+    'berat_gram' => $request->berat_gram,
+    'image'      => $imagePath, // Masukkan path gambar di sini
+]);
 
      return redirect()->back()->with('success', 'Bumbu baru berhasil ditambahkan ke katalog!');
  }

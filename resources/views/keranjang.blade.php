@@ -15,7 +15,7 @@
                                 <th>Harga</th>
                                 <th>Jumlah</th>
                                 <th>Subtotal</th>
-                                <th>Aksi</th>
+                                <th></th>
                             </tr>
                         </thead>
                         <tbody>

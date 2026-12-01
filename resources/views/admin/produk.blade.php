@@ -14,11 +14,15 @@
         <div class="card shadow-sm border-0">
             <div class="card-header bg-danger text-white fw-bold">Tambah Bumbu Baru</div>
             <div class="card-body">
-                <form action="/admin/produk" method="POST">
+                <form action="/admin/produk" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-3">
                         <label class="form-label small fw-bold">Nama Bumbu</label>
                         <input type="text" name="nama_bumbu" class="form-control" placeholder="Misal: Bumbu Soto Ayam" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Gambar Bumbu</label>
+                        <input type="file" name="image" class="form-control" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label small fw-bold">Harga (Rp)</label>
@@ -29,6 +33,7 @@
                         <input type="number" name="berat_gram" class="form-control" placeholder="200" required>
                     </div>
                     <button type="submit" class="btn btn-success w-100 fw-bold">Simpan Produk</button>
+                    
                 </form>
             </div>
         </div>

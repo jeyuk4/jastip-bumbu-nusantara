@@ -8,7 +8,7 @@
 </head>
 <body class="bg-light">
 
-<<nav class="navbar navbar-expand-lg navbar-dark bg-danger mb-4 shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger mb-4 shadow-sm">
     <div class="container d-flex justify-content-between align-items-center">
         <a class="navbar-brand fw-bold" href="/">🌶️ Jastip Bumbu Nusantara</a>
         
